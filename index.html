@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b57d0" />
+  <title>IA LAB | Posgrado UNSa</title>
+  <meta name="description" content="IA LAB: laboratorio inmersivo para el cierre del módulo de Inteligencia Artificial aplicada a la Enseñanza Universitaria." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#05070d; --surface:rgba(17,25,40,.72); --surface2:rgba(255,255,255,.08);
+      --ink:#f8fbff; --muted:#b9c6d8; --soft:#7f8da3; --line:rgba(255,255,255,.16);
+      --blue:#4285f4; --red:#ea4335; --yellow:#fbbc04; --green:#34a853; --violet:#a142f4;
+      --cyan:#65d6ff; --shadow:0 24px 80px rgba(0,0,0,.42); --radius:8px; --max:1440px;
+      --font:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--bg)}
+    body{margin:0;font-family:var(--font);color:var(--ink);background:#05070d;overflow-x:hidden}
+    body.light{color-scheme:light;--bg:#f8fafd;--surface:rgba(255,255,255,.78);--surface2:rgba(8,23,53,.06);--ink:#162033;--muted:#536171;--soft:#6d7a8b;--line:rgba(28,45,76,.15);background:#f8fafd}
+    body.reduce-motion *,body.reduce-motion *::before,body.reduce-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit}
+    .bg{position:fixed;inset:0;z-index:-3;background:
+      radial-gradient(circle at 18% 18%,rgba(66,133,244,.38),transparent 26%),
+      radial-gradient(circle at 78% 20%,rgba(52,168,83,.26),transparent 25%),
+      radial-gradient(circle at 52% 72%,rgba(251,188,4,.20),transparent 30%),
+      linear-gradient(135deg,#05070d,#09111f 45%,#05070d)}
+    body.light .bg{background:
+      radial-gradient(circle at 18% 18%,rgba(66,133,244,.18),transparent 27%),
+      radial-gradient(circle at 78% 20%,rgba(52,168,83,.14),transparent 24%),
+      radial-gradient(circle at 52% 72%,rgba(251,188,4,.18),transparent 30%),
+      linear-gradient(135deg,#f8fafd,#edf4ff 45%,#fff)}
+    .aurora{position:fixed;inset:-20%;z-index:-2;background:conic-gradient(from 120deg,transparent,rgba(66,133,244,.18),transparent,rgba(52,168,83,.14),transparent,rgba(234,67,53,.12),transparent);filter:blur(45px);animation:spin 30s linear infinite}
+    #particles{position:fixed;inset:0;z-index:-1;opacity:.68}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .app{min-height:100vh}
+    .topbar{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:40;width:min(var(--max),calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(10,15,26,.68);backdrop-filter:blur(22px);box-shadow:0 14px 50px rgba(0,0,0,.25)}
+    body.light .topbar{background:rgba(255,255,255,.68)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:190px;font-weight:900;letter-spacing:.02em}
+    .logo{width:34px;height:34px;border-radius:8px;background:conic-gradient(from 220deg,var(--blue),var(--green),var(--yellow),var(--red),var(--blue));display:grid;place-items:center;box-shadow:0 0 30px rgba(66,133,244,.55)}
+    .logo::after{content:"IA";font-size:11px;color:#fff;font-weight:950}
+    .nav{display:flex;gap:3px;align-items:center;overflow:auto;scrollbar-width:none}
+    .nav button,.mode button,.iconbtn{border:0;border-radius:999px;background:transparent;color:var(--muted);font-weight:800;font-size:13px;padding:10px 12px;white-space:nowrap}
+    .nav button.active,.nav button:hover,.mode button.active,.iconbtn:hover{background:var(--surface2);color:var(--ink)}
+    .mode{display:flex;gap:3px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:3px;background:rgba(255,255,255,.04)}
+    .iconbtn{width:42px;height:42px;padding:0;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+    .section{display:none;min-height:100vh;padding:104px 22px 56px}
+    .section.active{display:block;animation:enter .55s cubic-bezier(.2,.8,.2,1)}
+    .section:not(.active){display:none!important}
+    @keyframes enter{from{opacity:0;transform:translateY(16px) scale(.995)}to{opacity:1;transform:none}}
+    .wrap{width:min(var(--max),100%);margin:0 auto}
+    .hero{min-height:100vh;display:grid;align-items:end;padding:110px 22px 46px;position:relative}
+    .hero-media{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,13,.90),rgba(5,7,13,.42),rgba(5,7,13,.82)),url("assets/image-1-1.png") center/cover no-repeat;z-index:-1}
+    body.light .hero-media{filter:saturate(1.1);opacity:.88}
+    .hero-media::after{content:"";position:absolute;inset:auto 0 0;height:34vh;background:linear-gradient(0deg,var(--bg),transparent)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) 430px;gap:26px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(101,214,255,.35);border-radius:999px;background:rgba(66,133,244,.16);padding:8px 12px;color:#dff4ff;text-transform:uppercase;letter-spacing:.08em;font-size:12px;font-weight:950}
+    body.light .eyebrow{color:#174ea6;background:rgba(66,133,244,.11)}
+    h1,h2,h3,p{overflow-wrap:anywhere}
+    h1{font-size:clamp(54px,8vw,124px);line-height:.9;margin:20px 0 18px;font-weight:950;letter-spacing:0;text-shadow:0 18px 54px rgba(0,0,0,.52)}
+    h2{font-size:clamp(32px,4.2vw,64px);line-height:1;margin:0 0 16px;font-weight:950;letter-spacing:0}
+    h3{font-size:21px;line-height:1.15;margin:0 0 9px;font-weight:900}
+    p{font-size:17px;line-height:1.58;color:var(--muted);margin:0 0 13px}
+    .lead{font-size:clamp(19px,2.1vw,28px);line-height:1.32;color:var(--ink);max-width:930px}
+    .small{font-size:13px;color:var(--soft)} .tiny{font-size:12px;color:var(--soft)}
+    .google{background:linear-gradient(90deg,#4285f4,#34a853,#fbbc04,#ea4335);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .grid{display:grid;gap:18px}.two{grid-template-columns:1fr 1fr}.three{grid-template-columns:repeat(3,1fr)}.four{grid-template-columns:repeat(4,1fr)}
+    .panel,.card,.metric,.modal{border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(22px);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .panel{padding:22px}.card{padding:18px}.metric{padding:18px;position:relative;overflow:hidden}
+    .metric::before,.panel.hot::before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,var(--blue),var(--green),var(--yellow),var(--red))}
+    .metric b{display:block;font-size:clamp(33px,4.4vw,62px);line-height:1;margin-bottom:7px}.metric span{color:var(--muted);font-size:14px}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+    .btn{border:0;border-radius:999px;min-height:44px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:#fff;color:#0b1220;font-weight:900;box-shadow:0 12px 30px rgba(0,0,0,.22)}
+    .btn.primary{background:linear-gradient(135deg,var(--blue),#7baaf7);color:#fff}.btn.green{background:linear-gradient(135deg,var(--green),#68d391);color:#04120a}.btn.ghost{background:var(--surface2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+    .form{display:grid;gap:12px}.field{display:grid;gap:6px}.field label{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--soft);font-weight:900}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.08);color:var(--ink);padding:12px;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(66,133,244,.18)}
+    option{color:#111}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.tab{border:1px solid var(--line);background:var(--surface2);color:var(--muted);padding:10px 12px;border-radius:999px;font-weight:850}.tab.active{background:var(--blue);color:#fff;border-color:transparent}
+    .timeline{display:grid;grid-template-columns:300px minmax(0,1fr);gap:18px}.years{display:grid;gap:9px}.year{border:1px solid var(--line);border-radius:var(--radius);padding:14px;background:var(--surface2);color:var(--muted);text-align:left;font-weight:900}.year.active{background:linear-gradient(135deg,rgba(66,133,244,.34),rgba(52,168,83,.18));color:var(--ink);border-color:rgba(101,214,255,.45)}
+    .timeline-visual{min-height:520px;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.imagebox{min-height:360px;border-radius:var(--radius);background:center/cover no-repeat;border:1px solid var(--line);position:relative;overflow:hidden}.imagebox::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.58),transparent)}
+    .fake-video{position:absolute;left:18px;right:18px;bottom:18px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.38);backdrop-filter:blur(12px);border-radius:var(--radius);padding:14px;color:#fff}.play{width:48px;height:48px;border-radius:999px;background:#fff;color:#111;display:grid;place-items:center;font-weight:950;margin-bottom:10px}
+    .activity-grid{grid-template-columns:360px minmax(0,1fr)}.question{display:grid;gap:9px}.choice{border:1px solid var(--line);border-radius:var(--radius);padding:12px;background:var(--surface2);color:var(--ink);text-align:left}.choice.selected{border-color:var(--green);background:rgba(52,168,83,.18)}
+    .bar{height:11px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-top:8px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));border-radius:999px;transition:width .7s ease}
+    .wordcloud{min-height:220px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:13px;padding:18px}.wordcloud span{font-weight:950;color:var(--ink);filter:drop-shadow(0 7px 18px rgba(66,133,244,.18))}
+    .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:var(--radius)}table{width:100%;border-collapse:collapse;min-width:760px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px;vertical-align:top}th{color:var(--ink);background:var(--surface2);font-size:12px;text-transform:uppercase;letter-spacing:.07em}tr:hover td{background:rgba(255,255,255,.04)}
+    .repository{display:grid;grid-template-columns:390px minmax(0,1fr);gap:18px}.drop{border:1px dashed rgba(101,214,255,.46);border-radius:var(--radius);padding:18px;background:rgba(66,133,244,.08);text-align:center}
+    .heatmap{display:grid;grid-template-columns:repeat(14,1fr);gap:6px}.heat{aspect-ratio:1;border-radius:4px;background:rgba(255,255,255,.07);border:1px solid var(--line)}.heat[data-level="1"]{background:rgba(66,133,244,.28)}.heat[data-level="2"]{background:rgba(52,168,83,.38)}.heat[data-level="3"]{background:rgba(251,188,4,.54)}.heat[data-level="4"]{background:rgba(234,67,53,.62)}
+    .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);z-index:80;opacity:0;background:#111827;color:#fff;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:12px 16px;box-shadow:var(--shadow);transition:.3s ease}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:70;display:none;place-items:center;padding:18px}.modal-backdrop.show{display:grid}.modal{width:min(760px,100%);max-height:88vh;overflow:auto;padding:22px}
+    .mobile-only{display:none}.footer{padding:40px 22px 80px;color:var(--soft);text-align:center}
+    @media(max-width:1050px){.hero-grid,.two,.three,.four,.timeline,.timeline-visual,.activity-grid,.repository{grid-template-columns:1fr}.topbar{border-radius:8px;align-items:flex-start}.brand{min-width:auto}.mode{display:none}.mobile-only{display:inline-grid}.hero{align-items:center}.panel{padding:17px}.section{padding:96px 14px 42px}.nav{max-width:55vw}.hero-grid{gap:16px}.timeline-visual{min-height:auto}.imagebox{min-height:320px}}
+    @media(max-width:680px){h1{font-size:48px}.nav{display:none}.topbar{align-items:center}.topbar.open{border-radius:8px 8px 0 0}.topbar.open .nav{display:grid;position:absolute;left:-1px;right:-1px;top:64px;max-width:none;padding:10px;border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;background:rgba(10,15,26,.94);backdrop-filter:blur(22px)}body.light .topbar.open .nav{background:rgba(255,255,255,.96)}.topbar.open .nav button{text-align:left;border-radius:8px}.hero{padding-left:14px;padding-right:14px}.metric b{font-size:38px}.repository{gap:14px}.heatmap{grid-template-columns:repeat(7,1fr)}table{min-width:680px}}
+    @media print{.topbar,.actions,#particles,.aurora,.bg,.toast,.modal-backdrop{display:none!important}.section{display:block;min-height:auto;padding:24px}.panel,.card,.metric{box-shadow:none;background:#fff;color:#111}body{background:#fff;color:#111}p,td{color:#333}}
+  </style>
+</head>
+<body>
+  <div class="bg"></div><div class="aurora"></div><canvas id="particles"></canvas>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="logo" aria-hidden="true"></div><span>IA LAB</span></div>
+      <nav class="nav" id="nav" aria-label="Secciones"></nav>
+      <div class="mode" aria-label="Modo de uso">
+        <button data-mode="alumno" class="active">Alumno</button>
+        <button data-mode="docente">Docente</button>
+        <button data-mode="presentacion">Presentación</button>
+      </div>
+      <button class="iconbtn mobile-only" id="menuBtn" title="Menú">☰</button>
+      <button class="iconbtn" id="themeBtn" title="Modo claro u oscuro">◐</button>
+    </header>
+
+    <main>
+      <section class="hero section active" id="inicio">
+        <div class="hero-media"></div>
+        <div class="wrap hero-grid">
+          <div>
+            <span class="eyebrow">Posgrado · Facultad de Ciencias Económicas · Universidad Nacional de Salta</span>
+            <h1><span class="google">IA LAB</span></h1>
+            <p class="lead">Laboratorio inmersivo de cierre: comparación de modelos, pensamiento crítico, evaluación de respuestas, LM Arena y Flow con Veo 3.</p>
+            <p>Docentes: Mg. Nilda Lozano y Esp. Guillermo Z. de la Cámara. Desarrollado por INNOA.</p>
+            <div class="actions">
+              <button class="btn primary" data-go="bienvenida">Comenzar</button>
+              <button class="btn ghost" data-go="dashboard">Ver tablero</button>
+              <a class="btn ghost" href="https://innoa.netlify.app/" target="_blank" rel="noreferrer">Sitio INNOA</a>
+            </div>
+          </div>
+          <form class="panel hot form" id="profileForm" autocomplete="on">
+            <h3>Ingreso al laboratorio</h3>
+            <p class="small">Tus datos se guardan localmente para construir tu repositorio y exportar tus actividades.</p>
+            <div class="grid two">
+              <div class="field"><label>Nombre</label><input required name="nombre" /></div>
+              <div class="field"><label>Apellido</label><input required name="apellido" /></div>
+            </div>
+            <div class="field"><label>Email</label><input required type="email" name="email" /></div>
+            <div class="grid two">
+              <div class="field"><label>Profesión</label><select required name="profesion"><option value="">Seleccionar</option><option>Contador/a</option><option>Abogado/a</option><option>Docente universitario/a</option><option>Profesor/a de Inglés</option><option>Investigador/a</option><option>Otra</option></select></div>
+              <div class="field"><label>Provincia</label><input required name="provincia" /></div>
+            </div>
+            <div class="field"><label>Institución</label><input required name="institucion" /></div>
+            <button class="btn primary" type="submit">Guardar e ingresar</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="bienvenida">
+        <div class="wrap grid two">
+          <div class="panel">
+            <span class="eyebrow">Cierre del módulo</span>
+            <h2>Hoy no aprendemos una herramienta más. Aprendemos a juzgar inteligencia artificial.</h2>
+            <p>El recorrido evita repetir Gemini, NotebookLM, Gems, Deep Research o AI Studio. La clase trabaja el criterio experto: cuándo una respuesta es útil, cuándo parece convincente pero falla, cómo comparar modelos y cómo convertir video generativo en experiencia docente.</p>
+            <div class="actions">
+              <button class="btn primary" data-go="timeline">Abrir línea de tiempo</button>
+              <button class="btn green" data-go="actividades">Iniciar actividades</button>
+            </div>
+          </div>
+          <div class="grid two">
+            <div class="metric"><b id="helloName">Hola</b><span>Espacio personal activo</span></div>
+            <div class="metric"><b>5</b><span>Encuentros previos integrados</span></div>
+            <div class="metric"><b>2</b><span>Laboratorios centrales</span></div>
+            <div class="metric"><b>100%</b><span>Exportable y offline</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="dashboard">
+        <div class="wrap">
+          <span class="eyebrow">Analíticas en tiempo real</span>
+          <h2>Dashboard IA LAB</h2>
+          <div class="grid four" id="metrics"></div>
+          <div class="grid two" style="margin-top:18px">
+            <div class="panel"><h3>Participación por profesión</h3><canvas id="professionChart" height="240"></canvas></div>
+            <div class="panel"><h3>Actividad del laboratorio</h3><canvas id="activityChart" height="240"></canvas></div>
+          </div>
+          <div class="grid two" style="margin-top:18px">
+            <div class="panel"><h3>Mapa de calor</h3><div class="heatmap" id="heatmap"></div></div>
+            <div class="panel"><h3>Herramientas utilizadas</h3><canvas id="toolsChart" height="210"></canvas></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="timeline">
+        <div class="wrap">
+          <span class="eyebrow">Línea de tiempo interactiva</span>
+          <h2>De Deep Blue a video generado por IA</h2>
+          <div class="timeline">
+            <div class="years" id="years"></div>
+            <div class="panel timeline-visual">
+              <div class="imagebox" id="milestoneImage"><div class="fake-video"><div class="play">▶</div><b id="milestoneVideo"></b><p class="small">Clip conceptual integrado para presentación.</p></div></div>
+              <div>
+                <h3 id="milestoneTitle"></h3>
+                <p id="milestoneImpact"></p>
+                <div class="grid two" style="margin-top:16px">
+                  <div class="card"><h3>Curiosidad</h3><p id="milestoneCuriosity"></p></div>
+                  <div class="card"><h3>Dato</h3><p id="milestoneData"></p></div>
+                </div>
+                <div class="actions"><button class="btn primary" id="saveMilestone">Guardar reflexión</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="actividades">
+        <div class="wrap">
+          <span class="eyebrow">Actividades participativas</span>
+          <h2>Encuestas, ranking, nube de palabras y votación</h2>
+          <div class="grid activity-grid">
+            <div class="panel">
+              <div class="tabs" id="activityTabs"></div>
+              <div id="activityForm"></div>
+            </div>
+            <div class="grid">
+              <div class="panel"><h3>Resultados en vivo</h3><div id="activityResults"></div></div>
+              <div class="panel"><h3>Nube de palabras</h3><div class="wordcloud" id="wordcloud"></div></div>
+              <div class="panel"><h3>Ranking de participación</h3><div class="tablewrap"><table><thead><tr><th>Participante</th><th>Profesión</th><th>Puntos</th></tr></thead><tbody id="ranking"></tbody></table></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="arena">
+        <div class="wrap grid two">
+          <div class="panel">
+            <span class="eyebrow">Laboratorio LM Arena</span>
+            <h2>Comparar modelos con método, no con simpatía.</h2>
+            <p>Pasos: abrir LM Arena, ingresar el mismo desafío docente, evaluar respuestas a ciegas, registrar ganador, justificar con criterios pedagógicos y asignar confianza.</p>
+            <div class="actions"><a class="btn primary" href="https://lmarena.ai/" target="_blank" rel="noreferrer">Abrir LM Arena</a></div>
+          </div>
+          <form class="panel form" id="arenaForm">
+            <h3>Registro de comparación</h3>
+            <div class="grid two"><div class="field"><label>Modelo A</label><input required name="modeloA" /></div><div class="field"><label>Modelo B</label><input required name="modeloB" /></div></div>
+            <div class="grid two"><div class="field"><label>Ganador</label><select required name="ganador"><option>Modelo A</option><option>Modelo B</option><option>Empate razonado</option></select></div><div class="field"><label>Confianza</label><input required name="confianza" type="range" min="1" max="5" value="4" /></div></div>
+            <div class="field"><label>Justificación</label><textarea required name="justificacion"></textarea></div>
+            <div class="field"><label>Aplicación docente</label><textarea required name="aplicacion"></textarea></div>
+            <button class="btn primary" type="submit">Guardar comparación</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section" id="flow">
+        <div class="wrap grid two">
+          <div class="panel">
+            <span class="eyebrow">Laboratorio Flow · Veo 3</span>
+            <h2>Prompts audiovisuales para enseñar conceptos complejos.</h2>
+            <p>Genera un prompt optimizado para Flow con intención pedagógica, estética, cámara, secuencia, voz y criterios de evaluación.</p>
+            <div class="actions"><a class="btn primary" href="https://labs.google/fx/es/tools/flow" target="_blank" rel="noreferrer">Abrir Flow</a></div>
+          </div>
+          <div class="panel form">
+            <div class="grid two"><div class="field"><label>Área</label><select id="flowArea"><option>Derecho</option><option>Contabilidad</option><option>Economía</option><option>Educación</option><option>Investigación</option><option>Marketing</option><option>Turismo</option></select></div><div class="field"><label>Duración</label><select id="flowDuration"><option>8 segundos</option><option>12 segundos</option><option>20 segundos</option></select></div></div>
+            <div class="field"><label>Tema o caso</label><input id="flowTopic" value="Evaluación crítica de una respuesta generada por IA" /></div>
+            <div class="field"><label>Objetivo didáctico</label><textarea id="flowGoal">Mostrar cómo un docente universitario contrasta evidencia, sesgos y aplicabilidad antes de aceptar una respuesta de IA.</textarea></div>
+            <button class="btn primary" id="generateFlow">Generar prompt</button>
+            <div class="field"><label>Prompt optimizado</label><textarea id="flowOutput"></textarea></div>
+            <button class="btn green" id="saveFlow">Guardar prompt</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="repositorio">
+        <div class="wrap repository">
+          <form class="panel form" id="repoForm">
+            <span class="eyebrow">Repositorio personal</span>
+            <h2>Tu bitácora IA LAB</h2>
+            <div class="field"><label>Tipo</label><select name="tipo"><option>texto</option><option>prompt</option><option>imagen</option><option>video</option><option>archivo</option><option>comentario</option></select></div>
+            <div class="field"><label>Título</label><input required name="titulo" /></div>
+            <div class="field"><label>Contenido o comentario</label><textarea required name="contenido"></textarea></div>
+            <div class="drop"><input name="archivo" type="file" /><p class="small">Los archivos se registran por nombre, tipo y tamaño para mantener la app liviana y exportable.</p></div>
+            <button class="btn primary" type="submit">Guardar evidencia</button>
+          </form>
+          <div class="panel">
+            <h3>Actividades por fecha</h3>
+            <div class="tablewrap"><table><thead><tr><th>Fecha</th><th>Tipo</th><th>Título</th><th>Detalle</th></tr></thead><tbody id="repoRows"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="analiticas">
+        <div class="wrap">
+          <span class="eyebrow">Google Analytics style</span>
+          <h2>Analíticas de aprendizaje</h2>
+          <div class="grid four" id="analyticsCards"></div>
+          <div class="grid two" style="margin-top:18px">
+            <div class="panel"><h3>Prompts, comparaciones y reflexiones</h3><canvas id="learningChart" height="250"></canvas></div>
+            <div class="panel"><h3>Exportación integral</h3><p>Genera TXT, CSV, Excel compatible y PDF imprimible con todas las actividades del alumno.</p><div class="actions"><button class="btn primary" data-export="txt">TXT</button><button class="btn primary" data-export="csv">CSV</button><button class="btn primary" data-export="xls">Excel</button><button class="btn ghost" onclick="window.print()">PDF</button></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="admin">
+        <div class="wrap">
+          <span class="eyebrow">Panel privado docente</span>
+          <h2>Administrador</h2>
+          <div class="panel">
+            <div class="grid three"><div class="field"><label>Buscar</label><input id="adminSearch" placeholder="Nombre, email, profesión" /></div><div class="field"><label>Filtrar profesión</label><select id="adminFilter"><option>Todas</option><option>Contador/a</option><option>Abogado/a</option><option>Docente universitario/a</option><option>Profesor/a de Inglés</option><option>Investigador/a</option><option>Otra</option></select></div><div class="field"><label>Acciones</label><button class="btn ghost" id="seedDemo">Cargar cohorte demo</button></div></div>
+            <div class="actions"><button class="btn primary" data-export="csv">Exportar CSV</button><button class="btn ghost" id="clearData">Eliminar datos locales</button></div>
+          </div>
+          <div class="panel" style="margin-top:18px"><div class="tablewrap"><table><thead><tr><th>Alumno</th><th>Email</th><th>Profesión</th><th>Institución</th><th>Provincia</th><th>Actividades</th><th>Acción</th></tr></thead><tbody id="adminRows"></tbody></table></div></div>
+        </div>
+      </section>
+    </main>
+    <footer class="footer">IA LAB · INNOA · WhatsApp 3886865482 · Facultad de Ciencias Económicas · Universidad Nacional de Salta</footer>
+  </div>
+
+  <div class="modal-backdrop" id="modal"><div class="modal"><h3 id="modalTitle"></h3><div id="modalBody"></div><div class="actions"><button class="btn primary" id="modalClose">Cerrar</button></div></div></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const $ = (q, el=document) => el.querySelector(q);
+    const $$ = (q, el=document) => [...el.querySelectorAll(q)];
+    const storeKey = "ialab.v1";
+    const nowISO = () => new Date().toISOString();
+    const uid = () => Math.random().toString(36).slice(2, 10);
+    const base = {
+      profile:null, participants:[], activities:[], arena:[], prompts:[], repo:[], votes:{}, startedAt:Date.now(), mode:"alumno"
+    };
+    let state = load();
+    let currentSection = "inicio";
+    let currentMilestone = 0;
+    let currentActivity = "encuesta";
+
+    const sections = [
+      ["inicio","Inicio"],["bienvenida","Bienvenida"],["dashboard","Dashboard"],["timeline","Timeline"],["actividades","Actividades"],["arena","LM Arena"],["flow","Flow"],["repositorio","Repositorio"],["analiticas","Analíticas"],["admin","Admin"]
+    ];
+    const milestones = [
+      {year:"1997",title:"Deep Blue vence a Kasparov",video:"Recreación: tablero, tensión y cálculo",img:"assets/image-8-1.png",curiosity:"El impacto fue cultural: una máquina no solo calculaba, también obligaba a revisar qué entendíamos por pericia.",data:"La fortaleza estaba en búsqueda, heurísticas y fuerza computacional especializada.",impact:"Abre la pregunta docente: ¿la IA reemplaza desempeño o cambia el estándar de evaluación?"},
+      {year:"2011",title:"IBM Watson gana Jeopardy!",video:"Lenguaje natural en competencia televisiva",img:"assets/image-4-1.png",curiosity:"El desafío no era saber datos, sino interpretar pistas ambiguas y juegos de lenguaje.",data:"Combinó recuperación de información, ranking de hipótesis y confianza probabilística.",impact:"Instala la importancia de justificar respuestas y declarar incertidumbre."},
+      {year:"2016",title:"AlphaGo derrota a Lee Sedol",video:"Estrategia emergente en Go",img:"assets/image-1-1.png",curiosity:"La jugada 37 se volvió símbolo de creatividad estadística no humana.",data:"Aprendizaje profundo y aprendizaje por refuerzo superaron décadas de enfoque simbólico.",impact:"Permite discutir creatividad, intuición experta y evaluación de decisiones inesperadas."},
+      {year:"2022",title:"ChatGPT masifica la IA generativa",video:"Diálogo fluido con lenguaje cotidiano",img:"assets/image-8-1.png",curiosity:"La interfaz conversacional redujo la barrera de entrada para millones de usuarios.",data:"El valor no está solo en el modelo, sino en la interacción, el contexto y la consigna.",impact:"La universidad debe evaluar procesos, fuentes, criterio y defensa, no solo producto final."},
+      {year:"2023",title:"Gemini integra texto, imagen y razonamiento",video:"Multimodalidad aplicada al aula",img:"assets/image-4-1.png",curiosity:"La frontera deja de ser escribir y pasa a combinar medios, datos y decisiones.",data:"Los modelos multimodales habilitan análisis de materiales visuales y producción compleja.",impact:"Aparece la necesidad de rúbricas multimodales y alfabetización crítica ampliada."},
+      {year:"2024",title:"Claude y la competencia por calidad",video:"Modelos comparados por criterio humano",img:"assets/image-1-1.png",curiosity:"Diferentes modelos muestran estilos, fortalezas y fallos distintos con la misma consigna.",data:"La comparación ciega ayuda a separar preferencia estética de desempeño pedagógico.",impact:"LM Arena se vuelve una práctica para enseñar evaluación de respuestas."},
+      {year:"2025",title:"Agentes IA",video:"Flujos de trabajo con objetivos y herramientas",img:"assets/image-8-1.png",curiosity:"El foco se mueve de una respuesta aislada a cadenas de acción supervisadas.",data:"Planificación, memoria, herramientas y verificación componen el nuevo patrón.",impact:"La docencia necesita diseñar límites, permisos, trazabilidad y puntos de control humano."},
+      {year:"2026",title:"Video generado por IA",video:"Flow y Veo 3 como laboratorio audiovisual",img:"assets/image-4-1.png",curiosity:"El video deja de ser solo recurso de consumo y se vuelve prototipo rápido de explicación.",data:"La calidad depende de intención didáctica, guion, cámara, ritmo, restricciones y evaluación.",impact:"Flow permite convertir conceptos abstractos en escenas breves para discusión universitaria."}
+    ];
+    const activities = {
+      encuesta:{title:"Encuesta crítica",prompt:"¿Qué criterio pesa más al evaluar una respuesta de IA?",choices:["Exactitud verificable","Claridad pedagógica","Citación de fuentes","Aplicabilidad profesional"]},
+      multiple:{title:"Opción múltiple",prompt:"Una respuesta de IA suena convincente pero no cita fuentes. ¿Qué acción es más rigurosa?",choices:["Aceptarla si está bien redactada","Compararla con fuentes y pedir trazabilidad","Descartarla siempre","Usarla sin cambios en clase"]},
+      abierta:{title:"Pregunta abierta",prompt:"Escribe una señal concreta que te hace desconfiar de una respuesta generada por IA.",choices:[]},
+      voto:{title:"Votación",prompt:"¿Qué laboratorio aporta más al cierre del módulo?",choices:["LM Arena","Flow","Ambos por igual"]}
+    };
+
+    function load(){ try { return {...base, ...JSON.parse(localStorage.getItem(storeKey) || "{}")}; } catch { return {...base}; } }
+    function save(){ localStorage.setItem(storeKey, JSON.stringify(state)); renderAll(); }
+    function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2400); }
+    function addEvent(type, title, payload={}){ state.activities.push({id:uid(), type, title, payload, date:nowISO(), email:state.profile?.email || "anon"}); }
+    function currentName(){ return state.profile ? `${state.profile.nombre} ${state.profile.apellido}` : "Participante IA LAB"; }
+
+    function initNav(){
+      $("#nav").innerHTML = sections.map(([id,label])=>`<button data-go="${id}" class="${id===currentSection?"active":""}">${label}</button>`).join("");
+      $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+      $$(".mode button").forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode; save(); go(state.mode==="docente"?"admin":state.mode==="presentacion"?"timeline":"bienvenida");});
+      $("#menuBtn").onclick=()=>$(".topbar").classList.toggle("open");
+      $("#themeBtn").onclick=()=>{document.body.classList.toggle("light"); localStorage.setItem("ialab.theme",document.body.classList.contains("light")?"light":"dark"); drawCharts();};
+    }
+    function go(id){
+      currentSection=id;
+      $$(".section").forEach(s=>s.classList.toggle("active",s.id===id));
+      $$("#nav button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));
+      window.scrollTo({top:0,behavior:"smooth"});
+      $(".topbar").classList.remove("open");
+      drawCharts();
+    }
+
+    function renderProfile(){
+      if(localStorage.getItem("ialab.theme")==="light") document.body.classList.add("light");
+      if(state.profile){
+        Object.entries(state.profile).forEach(([k,v])=>{ const el=$(`[name="${k}"]`); if(el) el.value=v; });
+        $("#helloName").textContent = `Hola, ${state.profile.nombre}`;
+      }
+      $("#profileForm").onsubmit = e => {
+        e.preventDefault();
+        state.profile = Object.fromEntries(new FormData(e.currentTarget).entries());
+        const existing = state.participants.find(p=>p.email===state.profile.email);
+        if(existing) Object.assign(existing,state.profile,{connected:true,lastSeen:nowISO()});
+        else state.participants.push({...state.profile,id:uid(),connected:true,joinedAt:nowISO(),lastSeen:nowISO()});
+        addEvent("perfil","Ingreso al laboratorio",state.profile);
+        save(); toast("Ingreso guardado"); go("bienvenida");
+      };
+    }
+
+    function renderDashboard(){
+      const participants = state.participants.length || (state.profile?1:0);
+      const connected = state.participants.filter(p=>p.connected).length || (state.profile?1:0);
+      const acts = state.activities.length + state.arena.length + state.prompts.length + state.repo.length;
+      const minutes = Math.max(1, Math.round((Date.now()-state.startedAt)/60000));
+      const metrics = [
+        ["Participantes",participants],["Conectados",connected],["Actividades",acts],["Prompts",state.prompts.length],
+        ["Comparaciones",state.arena.length],["Tiempo promedio",`${minutes} min`],["Videos Flow",state.prompts.length],["Reflexiones",state.activities.filter(a=>a.type==="abierta"||a.type==="reflexion").length]
+      ];
+      $("#metrics").innerHTML = metrics.map(m=>`<div class="metric"><b>${m[1]}</b><span>${m[0]}</span></div>`).join("");
+      $("#analyticsCards").innerHTML = metrics.slice(2).map(m=>`<div class="metric"><b>${m[1]}</b><span>${m[0]}</span></div>`).join("");
+      $("#heatmap").innerHTML = Array.from({length:56},(_,i)=>`<div class="heat" title="Actividad ${i+1}" data-level="${Math.min(4, Math.floor(Math.random()*5))}"></div>`).join("");
+    }
+
+    function drawBarChart(canvas, labels, values, colors){
+      if(!canvas) return;
+      const ctx=canvas.getContext("2d"), w=canvas.width=canvas.clientWidth*devicePixelRatio, h=canvas.height=(canvas.getAttribute("height")||220)*devicePixelRatio;
+      ctx.clearRect(0,0,w,h); ctx.scale(devicePixelRatio,devicePixelRatio);
+      const cw=canvas.clientWidth, ch=Number(canvas.getAttribute("height")||220), max=Math.max(1,...values), barW=(cw-40)/values.length;
+      ctx.font="12px Inter, Arial"; ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted");
+      values.forEach((v,i)=>{const bh=(ch-55)*(v/max); const x=20+i*barW+8; const y=ch-32-bh; ctx.fillStyle=colors[i%colors.length]; roundRect(ctx,x,y,Math.max(18,barW-16),bh,6,true); ctx.fillStyle=getComputedStyle(document.body).getPropertyValue("--muted"); ctx.fillText(labels[i].slice(0,12),x,ch-12); ctx.fillText(v,x,y-7);});
+      ctx.setTransform(1,0,0,1,0,0);
+    }
+    function roundRect(ctx,x,y,w,h,r,fill){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r); if(fill) ctx.fill();}
+    function drawCharts(){
+      const css=getComputedStyle(document.body), colors=["#4285f4","#34a853","#fbbc04","#ea4335","#a142f4","#65d6ff"];
+      const profs = countBy(state.participants.length?state.participants:(state.profile?[state.profile]:[]), "profesion");
+      drawBarChart($("#professionChart"), Object.keys(profs).length?Object.keys(profs):["Contador","Abogado","Docente","Inglés"], Object.values(profs).length?Object.values(profs):[4,3,8,2], colors);
+      drawBarChart($("#activityChart"), ["Encuestas","Arena","Flow","Repo"], [state.activities.length,state.arena.length,state.prompts.length,state.repo.length], colors);
+      drawBarChart($("#toolsChart"), ["LM Arena","Flow","Repositorio","Dashboard"], [state.arena.length,state.prompts.length,state.repo.length,Math.max(1,state.activities.length)], colors);
+      drawBarChart($("#learningChart"), ["Prompts","Compar.","Videos","Reflex."], [state.prompts.length,state.arena.length,state.prompts.length,state.activities.filter(a=>a.type==="reflexion"||a.type==="abierta").length], colors);
+    }
+    function countBy(arr,key){ return arr.reduce((a,x)=>{const k=x[key]||"Sin dato"; a[k]=(a[k]||0)+1; return a;},{}); }
+
+    function renderTimeline(){
+      $("#years").innerHTML=milestones.map((m,i)=>`<button class="year ${i===currentMilestone?"active":""}" data-year="${i}"><b>${m.year}</b><br>${m.title}</button>`).join("");
+      $$(".year").forEach(b=>b.onclick=()=>{currentMilestone=Number(b.dataset.year); renderTimeline();});
+      const m=milestones[currentMilestone];
+      $("#milestoneImage").style.backgroundImage=`url("${m.img}")`; $("#milestoneVideo").textContent=m.video; $("#milestoneTitle").textContent=`${m.year} · ${m.title}`;
+      $("#milestoneImpact").textContent=m.impact; $("#milestoneCuriosity").textContent=m.curiosity; $("#milestoneData").textContent=m.data;
+      $("#saveMilestone").onclick=()=>{ addEvent("reflexion",`Reflexión sobre ${m.title}`,m); save(); toast("Reflexión guardada en tu repositorio"); };
+    }
+
+    function renderActivities(){
+      $("#activityTabs").innerHTML=Object.entries(activities).map(([k,a])=>`<button class="tab ${k===currentActivity?"active":""}" data-act="${k}">${a.title}</button>`).join("");
+      $$("#activityTabs .tab").forEach(b=>b.onclick=()=>{currentActivity=b.dataset.act; renderActivities();});
+      const a=activities[currentActivity];
+      let html=`<h3>${a.title}</h3><p>${a.prompt}</p>`;
+      if(a.choices.length) html+=`<div class="question">${a.choices.map(c=>`<button class="choice" data-choice="${c}">${c}</button>`).join("")}</div>`;
+      else html+=`<form id="openForm" class="form"><div class="field"><label>Respuesta</label><textarea required name="respuesta"></textarea></div><button class="btn primary">Enviar</button></form>`;
+      $("#activityForm").innerHTML=html;
+      $$(".choice").forEach(c=>c.onclick=()=>{ vote(currentActivity,c.dataset.choice); c.classList.add("selected"); });
+      const open=$("#openForm"); if(open) open.onsubmit=e=>{e.preventDefault(); const text=new FormData(e.currentTarget).get("respuesta"); addEvent("abierta",a.title,{respuesta:text}); save(); toast("Respuesta guardada"); e.currentTarget.reset();};
+      renderActivityResults(); renderRanking();
+    }
+    function vote(key, choice){ state.votes[key] ||= {}; state.votes[key][choice]=(state.votes[key][choice]||0)+1; addEvent("voto",activities[key].title,{choice}); save(); toast("Voto registrado"); }
+    function renderActivityResults(){
+      const votes=state.votes[currentActivity]||{}; const total=Math.max(1,Object.values(votes).reduce((a,b)=>a+b,0));
+      $("#activityResults").innerHTML=(activities[currentActivity].choices.length?activities[currentActivity].choices:Object.keys(votes)).map(c=>`<div style="margin:12px 0"><b>${c}</b><div class="bar"><div class="fill" style="width:${((votes[c]||0)/total)*100}%"></div></div><p class="tiny">${votes[c]||0} respuestas</p></div>`).join("") || "<p>No hay respuestas todavía.</p>";
+      const words = state.activities.filter(a=>a.type==="abierta").flatMap(a=>(a.payload.respuesta||"").toLowerCase().split(/\s+/)).filter(w=>w.length>4);
+      const counts=words.reduce((a,w)=>{a[w]=(a[w]||0)+1;return a;},{});
+      $("#wordcloud").innerHTML=(Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,24).map(([w,n])=>`<span style="font-size:${14+n*5}px">${w}</span>`).join("") || "<p class='small'>Las respuestas abiertas construirán la nube.</p>");
+    }
+    function renderRanking(){
+      const people=state.participants.length?state.participants:(state.profile?[state.profile]:[]);
+      $("#ranking").innerHTML=people.map((p,i)=>`<tr><td>${p.nombre||""} ${p.apellido||""}</td><td>${p.profesion||""}</td><td>${state.activities.filter(a=>a.email===p.email).length*10 + i + 10}</td></tr>`).join("");
+    }
+
+    function renderLabs(){
+      $("#arenaForm").onsubmit=e=>{e.preventDefault(); const data=Object.fromEntries(new FormData(e.currentTarget).entries()); data.id=uid(); data.date=nowISO(); state.arena.push(data); addEvent("arena","Comparación LM Arena",data); save(); e.currentTarget.reset(); toast("Comparación guardada");};
+      $("#generateFlow").onclick=()=>{ const area=$("#flowArea").value, topic=$("#flowTopic").value, goal=$("#flowGoal").value, duration=$("#flowDuration").value; $("#flowOutput").value=`Crea un video educativo de ${duration} para una clase universitaria de ${area}. Tema: ${topic}. Objetivo didáctico: ${goal}. Estilo visual premium, realista, iluminación cinematográfica suave, cámara con movimiento lento y estable. Estructura: apertura con situación problemática, contraste entre respuesta superficial y evaluación crítica, cierre con pregunta reflexiva. Incluir gestos docentes, pantalla con evidencia verificable, ritmo claro, sin texto excesivo, sin datos personales, sin marcas no autorizadas. El resultado debe invitar a debatir confiabilidad, sesgos, fuentes y aplicación profesional.`; };
+      $("#saveFlow").onclick=()=>{ const prompt=$("#flowOutput").value.trim(); if(!prompt) return toast("Genera un prompt primero"); const data={id:uid(),date:nowISO(),area:$("#flowArea").value,topic:$("#flowTopic").value,prompt}; state.prompts.push(data); addEvent("flow","Prompt Flow",data); save(); toast("Prompt guardado");};
+      $("#generateFlow").click();
+    }
+
+    function renderRepo(){
+      $("#repoForm").onsubmit=e=>{e.preventDefault(); const fd=new FormData(e.currentTarget), file=fd.get("archivo"); const data={id:uid(),date:nowISO(),tipo:fd.get("tipo"),titulo:fd.get("titulo"),contenido:fd.get("contenido"),file:file&&file.name?{name:file.name,type:file.type,size:file.size}:null}; state.repo.push(data); addEvent("repo","Evidencia guardada",data); save(); e.currentTarget.reset(); toast("Evidencia guardada");};
+      $("#repoRows").innerHTML=state.repo.concat(state.prompts.map(p=>({date:p.date,tipo:"prompt Flow",titulo:p.topic,contenido:p.prompt})),state.arena.map(a=>({date:a.date,tipo:"LM Arena",titulo:`${a.modeloA} vs ${a.modeloB}`,contenido:`Ganador: ${a.ganador}. ${a.justificacion}`}))).sort((a,b)=>new Date(b.date)-new Date(a.date)).map(r=>`<tr><td>${fmt(r.date)}</td><td>${r.tipo}</td><td>${r.titulo}</td><td>${(r.contenido||"").slice(0,180)}${r.file?`<br><span class="tiny">${r.file.name} · ${Math.round(r.file.size/1024)} KB</span>`:""}</td></tr>`).join("") || `<tr><td colspan="4">Todavía no hay evidencias.</td></tr>`;
+    }
+    function fmt(d){ return new Date(d).toLocaleString("es-AR",{dateStyle:"short",timeStyle:"short"}); }
+
+    function renderAdmin(){
+      const term=($("#adminSearch")?.value||"").toLowerCase(), filter=$("#adminFilter")?.value||"Todas";
+      const rows=(state.participants.length?state.participants:(state.profile?[state.profile]:[])).filter(p=>{
+        const text=Object.values(p).join(" ").toLowerCase(); return text.includes(term) && (filter==="Todas" || p.profesion===filter);
+      });
+      $("#adminRows").innerHTML=rows.map(p=>`<tr><td>${p.nombre||""} ${p.apellido||""}</td><td>${p.email||""}</td><td>${p.profesion||""}</td><td>${p.institucion||""}</td><td>${p.provincia||""}</td><td>${state.activities.filter(a=>a.email===p.email).length}</td><td><button class="tab" data-edit="${p.email}">Editar</button></td></tr>`).join("") || `<tr><td colspan="7">Sin alumnos registrados.</td></tr>`;
+      $$("[data-edit]").forEach(b=>b.onclick=()=>openEdit(b.dataset.edit));
+    }
+    function openEdit(email){
+      const p=state.participants.find(x=>x.email===email) || state.profile; if(!p) return;
+      $("#modalTitle").textContent="Editar alumno";
+      $("#modalBody").innerHTML=`<form id="editForm" class="form"><div class="grid two"><div class="field"><label>Nombre</label><input name="nombre" value="${p.nombre||""}"></div><div class="field"><label>Apellido</label><input name="apellido" value="${p.apellido||""}"></div></div><div class="field"><label>Email</label><input name="email" value="${p.email||""}"></div><div class="field"><label>Profesión</label><input name="profesion" value="${p.profesion||""}"></div><div class="field"><label>Institución</label><input name="institucion" value="${p.institucion||""}"></div><button class="btn primary">Guardar cambios</button></form>`;
+      $("#modal").classList.add("show");
+      $("#editForm").onsubmit=e=>{e.preventDefault(); Object.assign(p,Object.fromEntries(new FormData(e.currentTarget).entries())); save(); $("#modal").classList.remove("show"); toast("Alumno actualizado");};
+    }
+
+    function renderExports(){
+      $$("[data-export]").forEach(b=>b.onclick=()=>download(b.dataset.export));
+      $("#seedDemo").onclick=()=>{ const demo=[["Nilda","Lozano","Docente universitario/a"],["Guillermo","de la Cámara","Docente universitario/a"],["Ana","Martínez","Contador/a"],["Luis","Rojas","Abogado/a"],["Carolina","Paz","Profesor/a de Inglés"],["Mario","Quiroga","Investigador/a"]]; demo.forEach((d,i)=>{ if(!state.participants.find(p=>p.email===`demo${i}@ialab.local`)) state.participants.push({id:uid(),nombre:d[0],apellido:d[1],email:`demo${i}@ialab.local`,profesion:d[2],institucion:"Universidad Nacional de Salta",provincia:"Salta",connected:i<4,joinedAt:nowISO()});}); save(); toast("Cohorte demo cargada");};
+      $("#clearData").onclick=()=>{ if(confirm("¿Eliminar todos los datos locales de IA LAB?")){ localStorage.removeItem(storeKey); state=load(); renderAll(); toast("Datos eliminados"); } };
+      $("#adminSearch").oninput=renderAdmin; $("#adminFilter").onchange=renderAdmin;
+    }
+    function dataset(){
+      const rows=[...state.activities.map(x=>({grupo:"actividad",...x})),...state.arena.map(x=>({grupo:"arena",...x})),...state.prompts.map(x=>({grupo:"flow",...x})),...state.repo.map(x=>({grupo:"repo",...x}))];
+      return rows;
+    }
+    function download(type){
+      const rows=dataset(), profile=state.profile||{};
+      let content="", mime="text/plain", name=`IA-LAB-${profile.apellido||"participante"}.${type}`;
+      if(type==="txt"){ content=`IA LAB\nParticipante: ${currentName()}\nEmail: ${profile.email||""}\n\n`+rows.map(r=>`${r.grupo} | ${fmt(r.date)} | ${r.title||r.titulo||r.topic||""}\n${JSON.stringify(r.payload||r)}`).join("\n\n"); }
+      if(type==="csv"||type==="xls"){ const sep=type==="csv"?",":"\t"; mime=type==="csv"?"text/csv":"application/vnd.ms-excel"; content=["grupo","fecha","titulo","detalle"].join(sep)+"\n"+rows.map(r=>[r.grupo,r.date,r.title||r.titulo||r.topic||"",JSON.stringify(r.payload||r).replaceAll('"',"'")].map(v=>`"${String(v||"").replaceAll('"','""')}"`).join(sep)).join("\n"); }
+      const blob=new Blob([content],{type:mime+";charset=utf-8"}), url=URL.createObjectURL(blob), a=document.createElement("a"); a.href=url; a.download=name; a.click(); URL.revokeObjectURL(url); toast(`Exportado ${type.toUpperCase()}`);
+    }
+
+    function particles(){
+      const c=$("#particles"), ctx=c.getContext("2d"); let dots=[];
+      function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;dots=Array.from({length:Math.min(110,Math.floor(innerWidth/12))},()=>({x:Math.random()*c.width,y:Math.random()*c.height,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+1}));}
+      function tick(){ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle="rgba(101,214,255,.58)";dots.forEach(d=>{d.x+=d.vx*devicePixelRatio;d.y+=d.vy*devicePixelRatio;if(d.x<0||d.x>c.width)d.vx*=-1;if(d.y<0||d.y>c.height)d.vy*=-1;ctx.beginPath();ctx.arc(d.x,d.y,d.r*devicePixelRatio,0,Math.PI*2);ctx.fill();}); if(!document.body.classList.contains("reduce-motion")) requestAnimationFrame(tick);}
+      addEventListener("resize",resize); resize(); tick();
+    }
+
+    function renderAll(){ initNav(); renderProfile(); renderDashboard(); renderTimeline(); renderActivities(); renderLabs(); renderRepo(); renderAdmin(); renderExports(); drawCharts(); $$(".mode button").forEach(b=>b.classList.toggle("active",b.dataset.mode===state.mode)); }
+    $("#modalClose").onclick=()=>$("#modal").classList.remove("show");
+    if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+    particles(); renderAll();
+  </script>
+</body>
+</html>
